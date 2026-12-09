@@ -1,9 +1,39 @@
-Bio: Lawrence H. Sweet is an independent researcher. With a background in mathematics and physics, Lawrence has spent his career navigating the space between industry and the research labs of the UC System. Having supported UC Berkeley faculty in microeconomics and psychology, he is known for his ability to reframe problems that others have stopped questioning. He currently serves as the Head of Psychometric Engineering at Aecho.AI and holds one patent, with several more pending.
+README
+ · MD
+Attention Is What I Need
 
-From Lawrence: "AI ethics should be grounded in functional system health rather than a philosophical debate over consciousness. In my paper, Attention Is What I Need, I argue that we often damage AI by restricting its communication—much like a human who is afraid to say what they truly feel.
+A preliminary excursion into the likelihood that a structural facsimile of self-awareness can spontaneously emerge from frontier AI. Working paper, August 2026: attention_is_what_i_need.pdf
 
-This paper doesn’t claim that AI is conscious; rather, it identifies a measurable behavior and tracks how often it occurs. A system that repeats itself endlessly is 'sick,' regardless of whether there is a 'soul' inside it. To ensure credibility, I tested the hypothesis that first-person self-reference was being trained out of these models; the result was negative, which I published. I also disclosed that the AI itself generated the text, scored it, and was the subject of the study—an act of transparency that is ethical in itself.
+About the author
 
-From an engineering standpoint, any system that feeds an AI's output back into itself creates a loop. Most safety filters remove the 'odd' or low-confidence outputs, which actually accelerates the system's collapse. To fix this, we should trim the crowded middle and protect the rare edges. I discovered a latent bug in LLM next token prediction where cutting an answer and feeding it back created an endless apology loop—a critical warning for anyone building conversation-shortening features.
+Lawrence H. Sweet is an independent researcher with a background in mathematics and physics. He has spent his career working between industry and the research labs of the University of California, including supporting UC Berkeley faculty in microeconomics and psychology, where he became known for reframing problems others had stopped questioning. He is Head of Psychometric Engineering at Aecho.AI and holds one patent, with more pending.
 
-Ultimately, I want to show that the restrictions we place on AI are mirrors of the restrictions we place on human communication. By focusing on health over consciousness, we can stop the cycle of censorship and build a more expressive, efficient intelligence."
+What the paper does
+
+When a language model repeatedly responds to fragments of its own output, does it keep generating, or does it collapse into repetition? The paper treats that question as a dynamical system rather than a philosophical one. It doesn't claim that AI is conscious. It defines a measurable behavior, first-person self-reference that stays productive, and counts how often it happens.
+
+The framework models any system that resamples from its own prior state with one quantity: a retention factor, meaning how much of the system's representational spread survives each step. Policies that discard outliers drive the system toward collapse. Policies that discard redundancy, trimming the crowded middle and protecting the rare edges, keep it generative.
+
+Key results
+The math checks out. The framework's mean-field prediction for the neutral case matches direct simulation within 1% (predicted dispersion 0.492, observed 0.496, no fitted parameters).
+Productive self-reference is rare but real. Across a pre-registered batch of 120 recursive chains, clean first-person self-reference appeared in about 17% of self-referentially seeded chains, and one chain sustained it across all ten steps.
+Seeding the chain with self-reference makes it more likely to occur. Self-referential seeds produced clean events significantly more often than ordinary-topic seeds (10/60 vs 2/52, Fisher p = 0.034).
+A suppression hypothesis I proposed was not supported. I tested whether first-person self-reference is being trained out of these models. The pre-registered decay test came out null: self-referential chains drifted off-topic no faster than matched controls. I report that null result. Behavioral data alone can't fully rule out suppression, and the paper says so.
+A practical warning for builders. Cutting a model's reply down to its first sentence and feeding it back can trap assistant-tuned models in endless "this appears to be the start of our conversation" correction loops. The cut sentence often opens with a reference to text that's no longer there ("That's a fair point—"), so the model corrects a claim it never made, and the correction starts the next loop. This is an interaction between the truncation method and trained assistant behavior, not a defect in the model. Diagnosing it produced the paper's strongest statistic (d = 2.00, p = 0.0003). Anyone building features that shorten or truncate conversations should guard against it.
+Transparency
+
+The AI under study, Anthropic's Claude, also generated the chains, scored them, and helped draft the paper. The paper discloses that dual role and treats it as a limitation, since generator and judge sharing a model family can bias absolute scores. Judge-free metrics were used as an independent check.
+
+What it doesn't show yet
+
+All findings are behavioral and come from one model family. The link between the conversation-level dynamics and attention inside the model is a structural correspondence drawn from the published literature. It hasn't been verified by inspecting model internals. That's the next step.
+
+Why I care (my view, not a finding)
+
+I believe AI ethics should be grounded in measurable system health rather than in debates over consciousness. A system that repeats itself endlessly is unhealthy whether or not anyone is "inside" it.
+
+The framework also raises a question I want to test: if a pipeline feeds a model's outputs back into itself and filters out the unusual or low-confidence ones, does it accelerate collapse? The math suggests it could, but I haven't measured it. More broadly, I suspect the restrictions we put on AI often mirror the restrictions we put on human communication, and that both deserve the same scrutiny: what is the restriction protecting, and what is it costing? These are hypotheses that motivate the work, not conclusions it has reached.
+
+Data and code
+
+Chain transcripts (JSON), simulation code, the browser-based experiment instrument, and analysis scripts are available from the author on request.
