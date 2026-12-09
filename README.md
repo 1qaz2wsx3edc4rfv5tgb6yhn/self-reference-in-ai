@@ -37,3 +37,5 @@ The framework also raises a question I want to test: if a pipeline feeds a model
 Data and code
 
 Chain transcripts (JSON), simulation code, the browser-based experiment instrument, and analysis scripts are available from the author on request.
+
+NEXT STEPS: tba pending interviews@anthropic
