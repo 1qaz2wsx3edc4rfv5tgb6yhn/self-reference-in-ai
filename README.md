@@ -4,7 +4,7 @@ A preliminary excursion into the likelihood that a structural facsimile of self-
 
 ## About the author
 
-Lawrence H. Sweet is an independent researcher with a background in mathematics and physics. He has spent his career working between industry and the research labs of the University of California, including supporting UC Berkeley faculty in microeconomics and psychology, where he became known for reframing problems others had stopped questioning. He is Head of Psychometric Engineering at Aecho.AI and holds one patent.
+Lawrence H. Sweet is an independent researcher with a background in mathematics and physics. He has spent his career working between industry and the research labs of the University of California, including supporting UC Berkeley faculty in microeconomics and psychology, where he became known for reframing problems others had stopped questioning. He is Head of Psychometric Engineering at Aecho.AI and holds one patent for a technique that creates synthetic data for training object detection models in immunohaematology assays.
 
 ## What the paper does
 
