@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Attention Is What I Need"
+subtitle: >-
+  Two fates of self-reference — retention policy, attention contraction,
+  and the stability of iterated self-description in language models
+authors:
+  - family-names: Sweet
+    given-names: "Lawrence H."
+    affiliation: Zero Point Consulting
+abstract: >-
+  A working paper investigating what happens when a language model is made to
+  repeatedly respond to fragments of its own output. The paper proposes a
+  unifying account on which rank and entropy collapse in stacked attention
+  layers, model collapse in generative systems trained on their own outputs,
+  and the absorption of recursive conversation chains into degenerate loops are
+  one phenomenon at three scales, governed by an effective retention policy
+  rather than by the content being iterated. The mean-field variance recursion
+  is verified against simulation (predicted stationary dispersion 0.492 versus
+  0.496 observed, no fitted parameters). Across pre-registered recursive chains
+  run through a frontier language model, a double dissociation is found between
+  self-reference as topic and self-reference as event. A pre-registered
+  decay-rate test of a trained-suppression explanation returned null, and that
+  null result is reported.
+keywords:
+  - self-reference
+  - large language models
+  - model collapse
+  - attention
+  - dynamical systems
+  - recursive self-prompting
+  - AI safety
+license: CC-BY-4.0
+type: article
+repository-code: "https://github.com/1qaz2wsx3edc4rfv5tgb6yhn/self-reference-in-ai"
+url: "https://github.com/1qaz2wsx3edc4rfv5tgb6yhn/self-reference-in-ai"
+# Set this to the real release day before committing; I only know the month.
+date-released: 2026-08-01
